@@ -93,7 +93,8 @@ p{margin:0}
 .hdr .btn{padding:14px 24px;font-size:16px}
 .hdr__burger{display:none;margin-left:auto;width:40px;height:40px;border:none;background:none;cursor:pointer;flex:none;position:relative}
 .hdr__burger span,.hdr__burger span::before,.hdr__burger span::after{content:"";position:absolute;left:9px;right:9px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
-.hdr__burger span{top:19px}.hdr__burger span::before{top:-8px}.hdr__burger span::after{top:8px}
+.hdr__burger span{top:19px}.hdr__burger span::before{top:-8px;left:0;right:0}.hdr__burger span::after{top:8px;left:0;right:0}
+.dates a,.dl a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.dates a:hover,.dl a:hover{text-decoration-thickness:2px}
 .hdr__in.open .hdr__burger span{background:transparent}
 .hdr__in.open .hdr__burger span::before{transform:translateY(8px) rotate(45deg)}
 .hdr__in.open .hdr__burger span::after{transform:translateY(-8px) rotate(-45deg)}
@@ -652,8 +653,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:17px}
  // mobile nav burger
  var hin = document.querySelector('.hdr__in'), burger = document.querySelector('.hdr__burger');
  if(hin && burger){
-  burger.addEventListener('click', function(){ hin.classList.toggle('open'); });
-  hin.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ hin.classList.remove('open'); }); });
+  burger.addEventListener('click', function(){ var o = hin.classList.toggle('open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  hin.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ hin.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }); });
   addEventListener('resize', function(){ if(innerWidth>860) hin.classList.remove('open'); });
  }
 })();
